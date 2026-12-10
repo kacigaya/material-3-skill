@@ -71,7 +71,7 @@ The agent reads `SKILL.md`, then opens only the reference file that the task nee
 3. **Write.** Each reference section ends with the official pages it is based on. When sources disagree, the skill gives both values.
 4. **Verify.** The tests check links, anchors, and sources. CI compiles every Kotlin snippet against the pinned material3 version and against the newest release.
 
-CI runs on every push and every Thursday. After each CI run on `main`, the what's new page is rebuilt with its results and with data from Google Maven, the Compose release notes, and the m3.material.io sitemap. The skill tells agents to check it before they rely on a version.
+CI runs on every push and every Thursday. After each CI run on `main`, the [what's new page](https://kacigaya.github.io/material-3-skill/) and its markdown copy for LLMs, [llms.txt](https://kacigaya.github.io/material-3-skill/llms.txt), are rebuilt with its results and with data from Google Maven, the Compose release notes, and the m3.material.io sitemap. The skill tells agents to check it before they rely on a version.
 
 <h2 id="develop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/h-develop.svg"><img src="assets/readme/light/h-develop.svg" alt="Develop"></picture></h2>
 
@@ -100,12 +100,12 @@ skills/material-3-expressive/   installed by the skills CLI
   references/checklists/        design review checklist
   references/platforms.md       Views, Flutter, Web
   references/sources.md         official links
-tools/                          snippet extractor, token generators, what's new page
+tools/                          snippet extractor, token generators, what's new page and llms.txt
 tests/                          unittest checks; compose/ compiles the Kotlin snippets
 ```
 
 - CI: [ci.yml](.github/workflows/ci.yml) runs the tests, then compiles the snippets against the pinned material3 and the newest one. It runs on each push, each pull request, and every Thursday. A failure on the newest material3 adds a warning and keeps the run green.
-- Website: [pages.yml](.github/workflows/pages.yml) runs after each CI run on `main`. It builds the what's new page with `python3 -I tools/whats_new.py page --out site/index.md` and deploys it to GitHub Pages.
+- Website: [pages.yml](.github/workflows/pages.yml) runs after each CI run on `main`. It builds the what's new page and `llms.txt` with `python3 -I tools/whats_new.py page --out-dir site` and deploys them to GitHub Pages.
 - Tokens: `tools/regenerate_tokens.sh <version>` rebuilds `references/tokens/` from the material3 sources of that version.
 
 </details>
