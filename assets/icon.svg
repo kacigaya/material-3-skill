@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#7c3aed"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">M3</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#141218"/>
+  <rect x="0.5" y="0.5" width="63" height="63" rx="13.5" stroke="#49454F"/>
+  <path d="M30.08 11.74Q32 10 33.92 11.74Q35.83 13.48 38.41 13.38Q41 13.28 41.35 15.84Q41.7 18.4 43.74 19.98Q45.79 21.57 44.41 23.76Q43.03 25.94 43.58 28.47Q44.12 31 41.66 31.79Q39.2 32.58 37.99 34.87Q36.79 37.16 34.39 36.18Q32 35.2 29.61 36.18Q27.21 37.16 26.01 34.87Q24.8 32.58 22.34 31.79Q19.88 31 20.42 28.47Q20.97 25.94 19.59 23.76Q18.21 21.57 20.26 19.98Q22.3 18.4 22.65 15.84Q23 13.28 25.59 13.38Q28.17 13.48 30.08 11.74Z" fill="#D0BCFF"/>
+  <rect x="10" y="43" width="14" height="11" rx="3" fill="#4A4458"/>
+  <rect x="27" y="43" width="27" height="11" rx="5.5" fill="#D0BCFF"/>
 </svg>
