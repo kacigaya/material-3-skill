@@ -4,8 +4,30 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
 import whats_new as w
+
+TEMPLATE = (ROOT / "tools" / "whats_new.html").read_text()
+
+
+def sample(**overrides):
+    data = {
+        "today": datetime.date(2026, 12, 10), "days": 30, "pinned": "1.5.0", "newest_m3": "1.6.0-alpha02",
+        "ci": {"url": "https://github.com/o/r/actions/runs/1", "updatedAt": "2026-12-10T06:20:00Z",
+               "jobs": [{"name": "test", "conclusion": "success"}, {"name": "compose (pinned)", "conclusion": "success"},
+                        {"name": "compose (newest)", "conclusion": "failure"}]},
+        "versions": [{"name": "material3", "stable": "1.5.0", "newest": "1.6.0-alpha02"},
+                     {"name": "material3-adaptive", "stable": None, "newest": None}],
+        "release": {"version": "1.6.0-alpha02", "date": "December 02, 2026", "url": "https://x/#1.6.0-alpha02",
+                    "sections": [("API Changes", ["Added `List<T>` support <img src=x onerror=alert(1)>"])]},
+        "earlier": [("1.5.0", "Nov 18 2026", "https://x/#1.5.0")],
+        "pages": [("components/buttons", [("2026-12-08", "https://m3.material.io/components/buttons/specs"),
+                                          ("2026-12-08", "https://m3.material.io/components/buttons/overview")])],
+        "posts": [("2026-11-18", "https://m3.material.io/blog/compose-material-3-is-stable")],
+    }
+    data.update(overrides)
+    return data
 
 
 class WhatsNewTest(unittest.TestCase):
@@ -14,28 +36,21 @@ class WhatsNewTest(unittest.TestCase):
         self.assertEqual(w.maven_versions(xml), ("1.5.0", "1.6.0-alpha10"))
         self.assertEqual(w.maven_versions("<version>1.0.0-alpha01</version>"), (None, "1.0.0-alpha01"))
 
-    def test_release_entries_and_markdown(self):
-        page = ('<h3 id="1.6.0-alpha02" data-text="x">Version 1.6.0-alpha02</h3><p>December 02, 2026</p>'
+    def test_release_entries_keep_material3_and_parse_dates(self):
+        page = ('<h3 id="1.6.0-alpha02">Version 1.6.0-alpha02</h3><p>December 02, 2026</p>'
+                '<p><code>androidx.compose.material3:material3-*:1.6.0-alpha02</code> is released.</p>'
                 '<h4>API Changes</h4><ul><li>Added <code>Shapes.full</code>.</li></ul>'
-                '<h3 id="1.6.0-alpha01">Version 1.6.0-alpha01</h3><p>November 18, 2026</p>')
+                '<h3 id="1.0.0-alpha07">Version 1.0.0-alpha07</h3><p>May 1, 2024</p>'
+                '<p>androidx.compose.material3:material3-adaptive-navigation-suite:1.0.0-alpha07 is released.</p>'
+                '<h3 id="1.5.0">Version 1.5.0</h3><p>Nov 18 2026</p>'
+                '<p>androidx.compose.material3:material3-*:1.5.0 is released.</p>')
         entries = w.release_entries(page)
-        self.assertEqual([(v, d) for v, d, _ in entries], [("1.6.0-alpha02", "December 02, 2026"), ("1.6.0-alpha01", "November 18, 2026")])
-        md = w.to_markdown(entries[0][2])
-        self.assertIn("#### API Changes", md)
-        self.assertIn("- Added `Shapes.full`.", md)
-        self.assertIn("#### Bug Fixes", w.to_markdown("<p><strong>Bug Fixes</strong></p><ul><li><p>a</p></li><li>b</li></ul>"))
-        self.assertIn("- a\n- b", w.to_markdown("<ul><li><p>a</p></li><li>b</li></ul>"))
+        self.assertEqual([(v, d) for v, d, _ in entries], [("1.6.0-alpha02", "December 02, 2026"), ("1.5.0", "Nov 18 2026")])
+        self.assertEqual(w.split_sections(w.to_markdown(entries[0][2])), [("API Changes", ["Added `Shapes.full`."])])
 
-    def test_markdown_escapes_html_outside_code(self):
-        md = w.to_markdown("<li>Use <code>List&lt;T&gt;</code> for List&lt;T&gt; &lt;img onerror=x&gt;</li>")
-        self.assertIn("`List<T>`", md)
-        self.assertIn("List&lt;T&gt; &lt;img onerror=x&gt;", md)
-        self.assertNotIn("<img", md)
-
-    def test_jekyll_page_disables_liquid(self):
-        page = w.jekyll_page("a {{ site.title }} {% endraw %} b")
-        self.assertTrue(page.startswith("{% raw %}\n") and page.endswith("{% endraw %}\n"))
-        self.assertEqual(page.count("{% endraw"), 1)
+    def test_markdown_sections(self):
+        md = w.to_markdown("<p>Intro</p><p><strong>Bug Fixes</strong></p><ul><li><p>a</p></li><li>b <code>List&lt;T&gt;</code></li></ul>")
+        self.assertEqual(w.split_sections(md), [("Bug Fixes", ["a", "b `List<T>`"])])
 
     def test_sitemap_grouping_and_posts(self):
         xml = ("<url><loc>https://m3.material.io/components/buttons/specs</loc><lastmod>2026-12-08</lastmod></url>"
@@ -50,18 +65,40 @@ class WhatsNewTest(unittest.TestCase):
         self.assertFalse(w.is_post("https://m3.material.io/components/x"))
         self.assertEqual(w.post_url("https://m3.material.io/whats-new-at-io26"), "https://m3.material.io/blog/whats-new-at-io26")
 
+    def test_html_escapes_remote_text(self):
+        page = w.render_html(sample(), TEMPLATE, "<svg></svg>")
+        self.assertIn("<code>List&lt;T&gt;</code>", page)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
+        self.assertNotIn("<img src=x", page)
+        self.assertNotIn("<!--MAIN-->", page)
+
+    def test_html_shows_states_and_fallbacks(self):
+        page = w.render_html(sample(), TEMPLATE, "<svg></svg>")
+        self.assertIn("Failed · Kotlin snippets", page)
+        self.assertIn("unavailable", page)
+        self.assertIn('href="https://m3.material.io/components/buttons/overview"', page)
+        empty = w.render_html(sample(ci=None, release=None, pages=None, posts=None), TEMPLATE, "<svg></svg>")
+        self.assertIn("No completed CI run", empty)
+        self.assertIn("Release notes unavailable", empty)
+        self.assertIn("Sitemap unavailable", empty)
+
+    def test_llms_markdown(self):
+        md = w.render_markdown(sample())
+        self.assertTrue(md.startswith("# Material 3 Expressive watch\n\n> "))
+        self.assertIn("- Added `List<T>` support", md)
+        self.assertIn("newest material3 `1.6.0-alpha02`: **failure**", md)
+        self.assertIn("- [1.5.0](https://x/#1.5.0) Nov 18 2026", md)
+        self.assertIn("[Compose material 3 is stable](https://m3.material.io/blog/compose-material-3-is-stable)", md)
+
     def test_ci_lines(self):
-        ci = {"url": "https://github.com/o/r/actions/runs/1", "updatedAt": "2026-12-10T06:20:00Z",
-              "jobs": [{"name": "test", "conclusion": "success"}, {"name": "compose (pinned)", "conclusion": "success"},
-                       {"name": "compose (newest)", "conclusion": "failure"}]}
+        ci = sample()["ci"]
         lines = "\n".join(w.ci_lines(ci, "1.5.0", "1.6.0-alpha02"))
         self.assertIn("[2026-12-10](https://github.com/o/r/actions/runs/1)", lines)
         self.assertIn("pinned material3 `1.5.0`: **success**", lines)
-        self.assertIn("newest material3 `1.6.0-alpha02`: **failure**", lines)
         self.assertEqual(w.ci_lines({}, "1.5.0", None), ["No completed CI run on `main` yet."])
 
     def test_pinned_version_is_read_from_gradle(self):
-        self.assertRegex(w.pinned_material3(Path(__file__).resolve().parent.parent), r"^\d+\.\d+\.\d+")
+        self.assertRegex(w.pinned_material3(ROOT), r"^\d+\.\d+\.\d+")
 
 
 if __name__ == "__main__":

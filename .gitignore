@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
 build/
-_site/
 site/
 .gradle/
 .kotlin/
