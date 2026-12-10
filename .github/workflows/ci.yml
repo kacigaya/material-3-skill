@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+  compose:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.material3 == 'newest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        material3: [pinned, newest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Prepare Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > tests/compose/local.properties
+      - name: Extract snippets
+        run: python3 -I tools/extract_snippets.py skills/material-3-expressive/references tests/compose/snippets
+      - name: Compile snippets on pinned material3
+        if: matrix.material3 == 'pinned'
+        working-directory: tests/compose
+        run: ./gradlew --no-configuration-cache compileDebugKotlin
+      - name: Compile snippets on newest material3
+        if: matrix.material3 == 'newest'
+        working-directory: tests/compose
+        run: |
+          version=$(python3 -I ../../tools/whats_new.py latest-material3)
+          echo "MATERIAL3_NEWEST=$version" >> "$GITHUB_ENV"
+          ./gradlew --no-configuration-cache compileDebugKotlin -Pmaterial3="$version"
+      - name: Warn when newest material3 breaks snippets
+        if: failure() && matrix.material3 == 'newest'
+        run: echo "::warning::Skill snippets do not compile on material3 ${MATERIAL3_NEWEST:-newest}"
