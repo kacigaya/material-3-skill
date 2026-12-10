@@ -26,8 +26,10 @@ Add `-Pmaterial3=<version>` to compile against another release, for example the 
 
 ## Preview the what's new page
 
+The command writes `site/index.html` from the template `tools/whats_new.html`, and `site/llms.txt`, the same data in markdown for LLMs.
+
 ```sh
-python3 -I tools/whats_new.py page --out site/index.md
+python3 -I tools/whats_new.py page --out-dir site
 ```
 
 `ci.yml` runs on every push, every pull request, and every Thursday. When a CI run on `main` finishes, `pages.yml` rebuilds this page with that run's results and publishes it to GitHub Pages. If snippets fail on the newest material3, CI stays green but marks that job failed and adds a warning.

@@ -45,16 +45,14 @@ jobs:
           else
             echo '{}' > "$RUNNER_TEMP/ci.json"
           fi
-      - name: Build the what's new page
-        run: python3 -I tools/whats_new.py page --out site/index.md --ci "$RUNNER_TEMP/ci.json" --jekyll
-      - run: sed '1d;$d' site/index.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/jekyll-build-pages@v1
-        with:
-          source: site
-          destination: _site
+      - name: Build the what's new page and llms.txt
+        run: |
+          python3 -I tools/whats_new.py page --out-dir site --ci "$RUNNER_TEMP/ci.json"
+          cp assets/icon.svg site/favicon.svg
+      - run: cat site/llms.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: site
 
   deploy:
     needs: build

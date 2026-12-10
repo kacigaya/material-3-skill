@@ -13,7 +13,7 @@ updated components. Baseline M3 stays valid; M3E marks some baseline components 
 
 ## Current facts (checked 2026-12-10)
 
-Before you rely on a version or a "newest" claim, check https://kacigaya.github.io/material-3-skill/ (updated weekly). If it lists a newer material3 release or recent guideline changes, trust it over this table.
+Before you rely on a version or a "newest" claim, read https://kacigaya.github.io/material-3-skill/llms.txt (markdown, updated weekly). If it lists a newer material3 release or recent guideline changes, trust it over this table.
 
 | Item | Value |
 |---|---|
