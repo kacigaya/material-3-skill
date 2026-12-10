@@ -42,6 +42,18 @@ def maven_versions(metadata_xml):
     return (stable[-1] if stable else None), (versions[-1] if versions else None)
 
 
+def escape_text(line):
+    parts = line.split("`")
+    for i in range(0, len(parts), 2):
+        parts[i] = parts[i].replace("<", "&lt;").replace(">", "&gt;")
+    return "`".join(parts)
+
+
+def jekyll_page(md):
+    body = re.sub(r"\{%-?\s*endraw", "{ % endraw", md)
+    return "{% raw %}\n" + body + "\n{% endraw %}\n"
+
+
 def to_markdown(fragment):
     s = re.sub(r"<(script|style)\b.*?</\1>", "", fragment, flags=re.S)
     s = re.sub(r"<h4[^>]*>(.*?)</h4>", r"\n#### \1\n", s, flags=re.S)
@@ -50,7 +62,7 @@ def to_markdown(fragment):
     s = re.sub(r"<code[^>]*>(.*?)</code>", r"`\1`", s, flags=re.S)
     s = re.sub(r"</p>|<br\s*/?>", "\n", s)
     s = html.unescape(re.sub(r"<[^>]+>", "", s))
-    lines = [re.sub(r"[ \t]+", " ", l).strip() for l in s.splitlines()]
+    lines = [escape_text(re.sub(r"[ \t]+", " ", l).strip()) for l in s.splitlines()]
     out, prev_blank = [], True
     for l in lines:
         if not l:
@@ -195,6 +207,7 @@ def main():
     page.add_argument("--out", required=True)
     page.add_argument("--days", type=int, default=30)
     page.add_argument("--ci", help="JSON from `gh run view --json url,updatedAt,jobs`")
+    page.add_argument("--jekyll", action="store_true", help="wrap the page so Jekyll does not run Liquid in it")
     a = p.parse_args()
     if a.cmd == "latest-material3":
         print(maven_versions(get(f"{MAVEN}/{ARTIFACTS['material3']}/maven-metadata.xml"))[1])
@@ -203,7 +216,8 @@ def main():
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     ci = json.loads(pathlib.Path(a.ci).read_text() or "{}") if a.ci else None
-    out.write_text(build_page(root, datetime.date.today(), a.days, ci))
+    md = build_page(root, datetime.date.today(), a.days, ci)
+    out.write_text(jekyll_page(md) if a.jekyll else md)
 
 
 if __name__ == "__main__":

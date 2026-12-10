@@ -26,6 +26,17 @@ class WhatsNewTest(unittest.TestCase):
         self.assertIn("#### Bug Fixes", w.to_markdown("<p><strong>Bug Fixes</strong></p><ul><li><p>a</p></li><li>b</li></ul>"))
         self.assertIn("- a\n- b", w.to_markdown("<ul><li><p>a</p></li><li>b</li></ul>"))
 
+    def test_markdown_escapes_html_outside_code(self):
+        md = w.to_markdown("<li>Use <code>List&lt;T&gt;</code> for List&lt;T&gt; &lt;img onerror=x&gt;</li>")
+        self.assertIn("`List<T>`", md)
+        self.assertIn("List&lt;T&gt; &lt;img onerror=x&gt;", md)
+        self.assertNotIn("<img", md)
+
+    def test_jekyll_page_disables_liquid(self):
+        page = w.jekyll_page("a {{ site.title }} {% endraw %} b")
+        self.assertTrue(page.startswith("{% raw %}\n") and page.endswith("{% endraw %}\n"))
+        self.assertEqual(page.count("{% endraw"), 1)
+
     def test_sitemap_grouping_and_posts(self):
         xml = ("<url><loc>https://m3.material.io/components/buttons/specs</loc><lastmod>2026-12-08</lastmod></url>"
                "<url><loc>https://m3.material.io/components/buttons/overview</loc><lastmod>2026-12-01</lastmod></url>"
