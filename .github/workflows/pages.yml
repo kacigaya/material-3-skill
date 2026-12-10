@@ -37,7 +37,11 @@ jobs:
               --json databaseId,event --jq '[.[] | select(.event == "push" or .event == "schedule" or .event == "workflow_dispatch")][0].databaseId // empty')
           fi
           if [ -n "$RUN_ID" ]; then
-            gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json url,updatedAt,jobs > "$RUNNER_TEMP/ci.json"
+            for attempt in $(seq 12); do
+              gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json url,updatedAt,jobs > "$RUNNER_TEMP/ci.json"
+              jq -e '[.jobs[] | select((.conclusion // "") == "")] | length == 0' "$RUNNER_TEMP/ci.json" > /dev/null && break
+              sleep 10
+            done
           else
             echo '{}' > "$RUNNER_TEMP/ci.json"
           fi
