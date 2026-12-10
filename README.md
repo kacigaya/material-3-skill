@@ -1,5 +1,3 @@
-<!-- tools/readme-art.py makes the images in assets/readme/light/ and assets/readme/dark/. Run it after a change to their texts. -->
-
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/readme/dark/banner-m.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/banner.svg"><source media="(max-width: 640px)" srcset="assets/readme/light/banner-m.svg"><img src="assets/readme/light/banner.svg" alt="Material 3 Expressive: Agent skill for Material 3 and M3 Expressive interfaces" width="100%"></picture>
@@ -102,14 +100,13 @@ skills/material-3-expressive/   installed by the skills CLI
   references/checklists/        design review checklist
   references/platforms.md       Views, Flutter, Web
   references/sources.md         official links
-tools/                          snippet extractor, token generators, what's new page, README images
+tools/                          snippet extractor, token generators, what's new page
 tests/                          unittest checks; compose/ compiles the Kotlin snippets
 ```
 
 - CI: [ci.yml](.github/workflows/ci.yml) runs the tests, then compiles the snippets against the pinned material3 and the newest one. It runs on each push, each pull request, and every Thursday. A failure on the newest material3 adds a warning and keeps the run green.
 - Website: [pages.yml](.github/workflows/pages.yml) runs after each CI run on `main`. It builds the what's new page with `python3 -I tools/whats_new.py page --out site/index.md` and deploys it to GitHub Pages.
 - Tokens: `tools/regenerate_tokens.sh <version>` rebuilds `references/tokens/` from the material3 sources of that version.
-- README images: `uv run tools/readme-art.py` builds the images in `assets/readme/`. Run it after a change to their texts.
 
 </details>
 
@@ -124,5 +121,3 @@ tests/                          unittest checks; compose/ compiles the Kotlin sn
 The guidelines come from [m3.material.io](https://m3.material.io) by Google. The Compose documentation comes from [developer.android.com](https://developer.android.com), under its content licence. The token values are generated from the [AndroidX](https://github.com/androidx/androidx) Compose Material 3 sources, under the Apache License 2.0. The icons are Material Symbols, under the Apache License 2.0. The README images use the [Google Sans Flex](https://github.com/google/fonts/tree/main/ofl/googlesansflex) typeface, under the SIL Open Font License 1.1.
 
 This skill is licensed under the **MIT License** ([LICENSE](LICENSE)). It is not affiliated with Google.
-
-The README images come from [tools/readme-art.py](tools/readme-art.py). They use the Material 3 baseline colors and the outlines of Google Sans Flex.
