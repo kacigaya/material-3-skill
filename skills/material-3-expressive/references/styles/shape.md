@@ -34,10 +34,10 @@ Defaults from Compose 1.5.0 component tokens (`../tokens/component-tokens-*.md`)
 | Style | Components |
 |---|---|
 | None | top app bars, bottom app bar, docked toolbar, navigation bar, navigation rail, tabs, full-screen search view, list item container (non-expressive) |
-| Extra small (4) | menu, outlined text field, plain tooltip, snackbar, segmented menu items, expressive list item container |
-| Extra small top | filled text field |
+| Extra small (4) | menu, outlined text field (baseline), plain tooltip, snackbar, segmented menu items, expressive list item container |
+| Extra small top | filled text field (baseline) |
 | Small (8) | chips, time-picker period selector |
-| Medium (12) | cards (filled, elevated, outlined), small FAB, rich tooltip, square XS/S buttons |
+| Medium (12) | cards (filled, elevated, outlined), M3E text fields (page says 16dp), small FAB, rich tooltip, square XS/S buttons |
 | Large (16) | FAB, small extended FAB, expanded list, square M button |
 | Large increased (20) | medium FAB and medium extended FAB |
 | Large end | modal navigation drawer |

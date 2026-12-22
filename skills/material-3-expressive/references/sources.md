@@ -43,7 +43,7 @@ Contents: m3.material.io · Jetpack Compose · Tools and libraries · How this s
 
 ## How this skill was verified
 
-- m3.material.io: every page in the site's sitemap plus pages found by following links (about 290 pages), rendered and read on 2026-12-10.
+- m3.material.io: every page in the site's sitemap plus pages found by following links (about 290 pages), rendered and read on 2026-12-10. Text field pages re-read on 2026-12-22.
 - developer.android.com: Compose Material 3, adaptive and release-note pages (about 80 pages), same date.
 - Compose APIs, opt-ins, deprecations and all token values: `material3-android-1.5.0-sources.jar`, adaptive 1.3.0 and navigation-suite 1.5.0 sources from Google Maven.
 - Every `<!-- snippet -->` Kotlin block compiles against material3 1.5.0 with no deprecation warnings (`tests/compose/` in https://github.com/kacigaya/material-3-skill).

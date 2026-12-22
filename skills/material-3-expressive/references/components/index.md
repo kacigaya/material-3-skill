@@ -45,7 +45,7 @@ Status key: **New** = added by M3E · **Updated** = M3E changed it · **Baseline
 | Radio button | Baseline | `RadioButton` | [inputs](inputs.md#radio-button) | [inputs](../tokens/component-tokens-inputs.md#radiobutton) |
 | Switch | Baseline | `Switch` | [inputs](inputs.md#switch) | [inputs](../tokens/component-tokens-inputs.md#switch) |
 | Sliders (standard, centered, range; stops; vertical) | Updated: XS-XL, vertical, inset icon | `Slider(state)`, `RangeSlider(state)`, `VerticalSlider` | [inputs](inputs.md#sliders) | [inputs](../tokens/component-tokens-inputs.md#slider) |
-| Text fields (filled, outlined) | Baseline (Compose adds label positions) | `TextField(state)`, `OutlinedTextField(state)`, `SecureTextField` | [inputs](inputs.md#text-fields) | [inputs](../tokens/component-tokens-inputs.md#filledtextfield) |
+| Text fields (filled, outlined) | Updated (June 2026): rounded, no indicator, label inside; baseline still available | `TextField(state)`, `OutlinedTextField(state)`, `SecureTextField` + `roundedShape`, `tonalColors()` | [inputs](inputs.md#text-fields) | [inputs](../tokens/component-tokens-inputs.md#filledtextfield) |
 | Date pickers (docked, modal, modal input; range) | Baseline | `DatePicker`, `DateRangePicker`, `DatePickerDialog` | [inputs](inputs.md#date-pickers) | [inputs](../tokens/component-tokens-inputs.md#datepickermodal) |
 | Time pickers (scroll, input, dial) | Updated: scroll picker new; baseline styles legacy | `TimeScroll`, `TimeInput`, `TimePicker`, `VibrantTimePickerDialog` | [inputs](inputs.md#time-pickers) | [inputs](../tokens/component-tokens-inputs.md#timepicker) |
 | Scroll fields | New | `ScrollField` | [inputs](inputs.md#scroll-fields) | none |

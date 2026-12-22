@@ -106,9 +106,9 @@ Sources: https://m3.material.io/styles/color/roles
 | surface | background | top app bar (unscrolled), standard nav drawer, outlined card, tabs |
 | surfaceContainerLowest | lowest | - |
 | surfaceContainerLow | low | elevated card, elevated button, modal nav drawer, bottom sheet, standard menu |
-| surfaceContainer | default | navigation bar, bottom app bar, docked/floating toolbar, menu, rich tooltip, scrolled app bar |
+| surfaceContainer | default | navigation bar, bottom app bar, docked/floating toolbar, M3E filled text field, menu, rich tooltip, scrolled app bar |
 | surfaceContainerHigh | high | dialog, search bar/view, date and time pickers |
-| surfaceContainerHighest | highest | filled card, filled text field |
+| surfaceContainerHighest | highest | filled card, filled text field (baseline) |
 
 - Most common layout: surface for the body, surfaceContainer for the navigation region.
 - Keep region mappings the same across breakpoints. Add other container levels on larger windows only if applied consistently.

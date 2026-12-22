@@ -290,46 +290,69 @@ Sources: https://m3.material.io/components/sliders/overview · https://m3.materi
 
 ## Text fields
 
-Status: M3 baseline; the text field pages list no M3E change (Compose 1.5.0 adds `TextFieldLabelPosition` and an "Expressive style" `TextFieldDefaults.tonalColors()`) · Compose: `TextField`, `OutlinedTextField` (+ `SecureTextField`, `OutlinedSecureTextField`, `TextFieldLabelPosition`; autocomplete: `ExposedDropdownMenuBox` + `ExposedDropdownMenu`) · Tokens: ../tokens/component-tokens-inputs.md#filledtextfield, #outlinedtextfield, #filledautocomplete, #outlinedautocomplete
+Status: M3E updated (June 2026: filled and outlined restyled; rounded corners, no active indicator, label inside on both); baseline styles still available, expressive recommended for new designs · Compose: `TextField`, `OutlinedTextField` + `roundedShape`, `tonalColors()` and `TextFieldLabelPosition.Inside()` (also `SecureTextField`, `OutlinedSecureTextField`; autocomplete: `ExposedDropdownMenuBox` + `ExposedDropdownMenu`) · Tokens: ../tokens/component-tokens-inputs.md#filledtextfield, #outlinedtextfield, #filledautocomplete, #outlinedautocomplete (baseline sets; M3E values are not in the table)
 
 **Use / avoid**
 - Use for text entry in forms and dialogs (contact, payment).
-- Filled and outlined work the same; outlined has less emphasis and suits long forms. Don't mix them in one form or region.
-- Single-line fields don't suit long answers: use multi-line or a text area.
+- Filled is the default. Use outlined only when the filled container is too close to the background. Don't mix them on one page.
+- Single-line fields don't suit long answers: use multi-line or a fixed-height text area.
 
 **Variants & configurations**
 
 | Configuration | M3 | M3E |
 |---|---|---|
-| Filled, outlined | Available | Available |
+| Filled, outlined | Available | Available (restyled) |
 | Leading icon, trailing icon, both | Available | Available |
 | Prefix, suffix | Available | Available |
 | Supporting text, character counter, error text | Available | Available |
 | Single-line, multi-line (grows), text area (fixed height; web) | Available | Available |
+| Connected group (2-3 fields) | -- | Custom: not built into the component |
 
-- Label: inside the field, moving to the top on focus; or an adjacent label above, aligned to the leading edge. Compose: `TextFieldLabelPosition.Inside` (filled default), `Cutout` (outlined default), `Above`.
+- Label: inside the field, moving to the top of the container when focused or filled. M3E outlined no longer cuts the label into the outline. Compose: `TextFieldLabelPosition.Inside` (filled default; set it for M3E outlined), `Cutout` (outlined default, baseline), `Above`.
 - Autocomplete: a text field with a menu that filters or highlights matches (see [Menus](containment.md#menus)).
 
-**Anatomy:** container (filled: top-rounded fill with active indicator line; outlined: rounded outline) · leading icon · label (empty / populated) · trailing icon · active indicator or outline (enabled / focused) · caret · input text · supporting text · counter.
+**Anatomy:** container (filled: fill; outlined: outline, no fill) · leading icon · label (empty / populated) · prefix · input text · suffix · caret · trailing icon · supporting text · counter. Baseline filled adds an active indicator line.
 
 **Measurements**
 
-| Part | Filled | Outlined |
-|---|---|---|
-| Height | 56dp | 56dp |
-| Shape | `shape.CornerExtraSmallTop` (4dp top) | `shape.CornerExtraSmall` (4dp) |
-| Indicator / outline | 1dp; 2dp focused | 1dp; 2dp focused |
-| Side padding | 16dp; 12dp with icons | same |
-| Top/bottom padding | 8dp | - |
-| Icon to text | 16dp | 16dp |
-| Icons | 24dp (autocomplete leading icon 20dp) | 24dp |
-| Populated label padding in outline gap | - | 4dp each side |
-| Supporting text / counter | 4dp top; 16dp between them | same |
-| Target | 56dp | 56dp |
-| Type | input and label `type.bodyLarge`; supporting `type.bodySmall` | same |
-| Autocomplete menu | `surfaceContainer`, `shape.CornerExtraSmall`, Level2 (3dp) | same |
+| Part | M3E (both) | Baseline filled | Baseline outlined |
+|---|---|---|---|
+| Height, target | 56dp | 56dp | 56dp |
+| Shape | 16dp (overview says "fully-round"; Compose `roundedShape` is `shape.CornerMedium`, 12dp) | `shape.CornerExtraSmallTop` (4dp top) | `shape.CornerExtraSmall` (4dp) |
+| Indicator / outline | filled: none; outlined: 1dp (Compose: 2dp focused) | 1dp; 2dp focused | 1dp; 2dp focused |
+| Side padding | 16dp, with or without icons | 16dp; 12dp with icons | same |
+| Top/bottom padding | 8dp | 8dp | - |
+| Icon to text | 16dp | 16dp | 16dp |
+| Icons | 24dp | 24dp (autocomplete leading icon 20dp) | 24dp |
+| Populated label padding in outline gap | - | - | 4dp each side |
+| Supporting text / counter | 2dp top, 12dp high, 16dp inset, 16dp between them (Compose: 4dp top, 16dp high) | 4dp top, 16dp high; 16dp between them | same |
+| Type | same as baseline in Compose | input and label `type.bodyLarge`; supporting `type.bodySmall` | same |
+| Autocomplete menu | - | `surfaceContainer`, `shape.CornerExtraSmall`, Level2 (3dp) | same |
 
-**Color**
+| M3E layout | Space between fields | Corners |
+|---|---|---|
+| Standard | 20dp minimum (room for supporting or error text) | 16dp |
+| Connected | 2dp | 16dp on the outer corners of the group, 4dp on inner corners |
+
+**Color (M3E)**
+
+Values are Compose `tonalColors()`; page differences are inline.
+
+| Part | Enabled | Focused | Error | Disabled |
+|---|---|---|---|---|
+| Container (filled) | `surfaceContainer` | same | `errorContainer` | `surfaceContainer` at 0.38 |
+| Container (outlined) | `onPrimary` (page says no fill) | same | `errorContainer` (page shows no fill) | `onPrimary` at 0.38 |
+| Outline (outlined) | `outlineVariant` (page says `outline`) | same | `error` | `outlineVariant` |
+| Label | `onSurfaceVariant` | same | `error` | `onSurfaceVariant` at 0.38 |
+| Input text | `onSurface` | `onBackground` | `onBackground` | `onSurface` at 0.38 |
+| Caret | `primary` | `primary` | `error` | - |
+| Leading icon | `onSurfaceVariant` | same | same | `onSurfaceVariant` at 0.38 |
+| Trailing icon | `onSurfaceVariant` | same | `error` | `onSurfaceVariant` at 0.38 |
+| Supporting text | `onBackground` (page says `onSurfaceVariant`) | same | `error` | `onBackground` at 0.38 |
+| Placeholder | `onSurfaceVariant` | same | same | `onSurfaceVariant` at 0.38 |
+| Prefix, suffix | `onSurfaceVariant` | `onBackground` | `onSurfaceVariant` | `onSurfaceVariant` at 0.38 |
+
+**Color (baseline)**
 
 | Part | Enabled | Focused | Error | Disabled |
 |---|---|---|---|---|
@@ -344,27 +367,32 @@ Status: M3 baseline; the text field pages list no M3E change (Compose 1.5.0 adds
 | Placeholder, prefix, suffix | `onSurfaceVariant` | same | same | - |
 
 **States & behavior**
-- States (empty and populated): enabled, hovered, focused, disabled, plus error enabled/hovered/focused. Read-only fields look editable but carry a read-only label.
-- The label moves from the middle to the top on focus.
+- States (empty and populated): enabled, hovered (state layer over the container), focused, disabled, error. Mark read-only fields as read-only in supporting text.
+- M3E focus shows through the caret, the raised label and the clear icon; the outline keeps its color and there is no indicator.
 - Multi-line fields grow and push content down; single-line text scrolls horizontally.
-- Errors replace supporting text until fixed; add an error icon as a second cue. Long errors may wrap: leave room between fields.
+- Errors replace supporting text until fixed; add an error icon as a second cue. Say how to fix the most likely error. Long errors may wrap if the spacing between fields adjusts.
 - Counter shows used / limit when there is a limit.
 - Clear icon shows only with input; a dropdown icon marks a nested menu. Icons swap sides in RTL.
-- Compact: fields may span the full width. Medium/expanded: bound them with flexible margins; never full width of a large screen.
+- Compact: fields may span the full width. Medium and larger: bound them with flexible margins, columns or panes.
+- Connected fields: an error sits below its own field and pushes the next one down; the group reconnects once it is fixed.
 
 **Guidelines**
 - Do: give every field a short, always-visible, single-line label aligned with the input.
-- Do: mark required fields with `*` and explain it in supporting text or at the form start.
-- Do: use a microphone icon for voice input and a clear icon to clear.
+- Do: identify required fields with a note for the whole form, "Required"/"Optional" supporting text, or an explained `*`. If most fields are required, mark the optional ones.
+- Do: use a microphone icon for voice input and a clear icon to clear. Images in a field are 24dp high.
+- Do: connect at most three closely related fields.
+- Don't: connect fields whose error text can need a second line; use standard spacing.
 - Don't: show error text in addition to supporting text; swap them.
 - Don't: truncate labels or apply density by default.
 
 **Accessibility**
-- Label = field label. Read supporting text, then error text. Error messages use the alert role.
-- Label interactive icons by function ("Show password"); label the error icon "Error"; label prefix/suffix (currency name); counter label says "character count" and the limit; required labels include the asterisk.
-- Outline or indicator needs 3:1 against the background. Tab focuses enabled fields.
+- Label = field label. Expose supporting text as the helper description, then error text. Error messages use the alert role.
+- Label interactive icons by function ("Show password"); label the error icon "Error"; label prefix/suffix (currency name); the counter label gives current and allowed characters; required labels include the asterisk.
+- Label and input text need 4.5:1 against the container and background; icons need 3:1.
+- If the outline must identify the field, use `outline` (3:1). `outlineVariant`, the Compose `tonalColors()` value, does not guarantee it: see [color](../styles/color.md).
+- Tab lands on the leading icon button if there is one, then the field. Disabled fields are skipped.
 
-Sources: https://m3.material.io/components/text-fields/specs · https://m3.material.io/components/text-fields/guidelines · https://m3.material.io/components/text-fields/accessibility
+Sources: https://m3.material.io/components/text-fields/overview · https://m3.material.io/components/text-fields/specs · https://m3.material.io/components/text-fields/guidelines · https://m3.material.io/components/text-fields/accessibility
 
 ## Date pickers
 

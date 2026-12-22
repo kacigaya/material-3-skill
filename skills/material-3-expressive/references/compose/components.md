@@ -836,7 +836,15 @@ Sources: https://developer.android.com/develop/ui/compose/components/slider · h
 
 ## Text fields
 
-Use the `TextFieldState` overloads of `TextField`, `OutlinedTextField`, `SecureTextField`, `OutlinedSecureTextField`. The `value`/`onValueChange` overloads still compile in 1.5.0 but are deprecated in 1.6.0-alpha01 (with `TextFieldDefaults.DecorationBox`). Expressive options (1.5.0): `shape = TextFieldDefaults.roundedShape`, `colors = TextFieldDefaults.tonalColors()`, `labelPosition = TextFieldLabelPosition.Inside()` (filled default), `Cutout()` (outlined default) or `Above()`. `TextFieldLabelPosition.Attached` is deprecated. Secure fields default to `TextObfuscationMode.System`.
+Use the `TextFieldState` overloads of `TextField`, `OutlinedTextField`, `SecureTextField`, `OutlinedSecureTextField`. The `value`/`onValueChange` overloads still compile in 1.5.0 but are deprecated in 1.6.0-alpha01 (with `TextFieldDefaults.DecorationBox`). Secure fields default to `TextObfuscationMode.System`.
+
+M3E updated (June 2026), but the defaults are still baseline. Set the expressive style on every field:
+
+- Filled (use by default): `shape = TextFieldDefaults.roundedShape`, `colors = TextFieldDefaults.tonalColors()`. The label is already `TextFieldLabelPosition.Inside()`.
+- Outlined (only when filled has too little contrast): the same two from `OutlinedTextFieldDefaults`, plus `labelPosition = TextFieldLabelPosition.Inside()`, because the default is `Cutout()`.
+- `roundedShape` is 12dp in 1.5.0 (page says 16dp). For the page value, pass `MaterialTheme.shapes.large`.
+- Use one variant per page, with at least 20dp between fields.
+- `TextFieldLabelPosition.Above()` puts the label outside the field. `Attached` is deprecated.
 
 <!-- snippet: compose-c-text-fields -->
 ```kotlin
@@ -844,26 +852,41 @@ Use the `TextFieldState` overloads of `TextField`, `OutlinedTextField`, `SecureT
 fun NameAndEmailFields() {
     val name = androidx.compose.foundation.text.input.rememberTextFieldState()
     val email = androidx.compose.foundation.text.input.rememberTextFieldState()
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         TextField(
             state = name,
             label = { Text("Name") },
-            labelPosition = TextFieldLabelPosition.Above(),
             shape = TextFieldDefaults.roundedShape,
             colors = TextFieldDefaults.tonalColors(),
         )
-        OutlinedTextField(
+        TextField(
             state = email,
             label = { Text("Email") },
             supportingText = { Text("We never share it") },
+            shape = TextFieldDefaults.roundedShape,
+            colors = TextFieldDefaults.tonalColors(),
         )
     }
 }
 ```
 
+<!-- snippet: compose-c-text-fields-outlined -->
+```kotlin
+@Composable
+fun OutlinedNameField() {
+    OutlinedTextField(
+        state = androidx.compose.foundation.text.input.rememberTextFieldState(),
+        label = { Text("Name") },
+        labelPosition = TextFieldLabelPosition.Inside(),
+        shape = OutlinedTextFieldDefaults.roundedShape,
+        colors = OutlinedTextFieldDefaults.tonalColors(),
+    )
+}
+```
+
 Read `state.text`; change it with `state.edit { replace(0, length, newText) }`.
 
-Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/develop/ui/compose/designsystems/material2-material3 · https://m3.material.io/components/text-fields/overview
+Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/develop/ui/compose/designsystems/material2-material3 · https://m3.material.io/components/text-fields/overview · https://m3.material.io/components/text-fields/specs · https://m3.material.io/components/text-fields/guidelines
 
 ## Date and time pickers
 
