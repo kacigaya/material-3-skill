@@ -9,19 +9,19 @@ metadata:
 
 kit is a small UI library on top of Compose Material 3. It gives an app a theme, tokens and stateless components. For everything else, use `androidx.compose.material3` inside `KitTheme`.
 
-For those components and for design rules, use the `material-3-expressive` skill ([source](https://github.com/kacigaya/material-3-skill)). For the current Material 3 versions and changes, read https://kacigaya.github.io/material-3-skill/llms.txt (updated weekly). kit 0.1.0 is built with material3 1.5.0, so do not move the app to a 1.6.0 alpha only because that page lists one.
+For those components and for design rules, use the `material-3-expressive` skill ([source](https://github.com/kacigaya/material-3-skill)). For the current Material 3 versions and changes, read https://kacigaya.github.io/material-3-skill/llms.txt (updated weekly). kit 0.2.0 is built with material3 1.5.0, so do not move the app to a 1.6.0 alpha only because that page lists one.
 
 ## Current facts (checked 2026-12-25)
 
 | Item | Value |
 |---|---|
 | Artifacts | `io.github.kacigaya:kit-theme`, `kit-ui` (includes theme), `kit-update` (includes ui, optional) |
-| Version | 0.1.0 on Maven Central: [setup](references/setup.md#install) |
+| Version | 0.2.0 on Maven Central: [setup](references/setup.md#install). Newer versions: https://github.com/kacigaya/kit/releases |
 | Packages | `app.kit.theme`, `app.kit.ui`, `app.kit.update` |
 | Needs | `minSdk` 26, `compileSdk` 37.2, Compose BOM 2026.12.00 (material3 1.5.0) |
 | License | GPL-3.0-or-later |
 
-The API can change before 1.0.0. If the project has a `kit/` checkout, trust its `*/api.txt` files and sources over this skill.
+The API can change before 1.0.0. Use the same version for all kit modules: a mix can crash at runtime. If the project has a `kit/` checkout, trust its `*/api.txt` files and sources over this skill.
 
 ## Rules
 

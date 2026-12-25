@@ -72,6 +72,8 @@ fun AppearanceSettings(
 }
 ```
 
+For icons without a colored tile, pass `plainIcon = true` (kit 0.2.0 or later). `tileColor` and `iconColor` then do nothing. Use one style for all rows of a screen. `ThemePicker`, `DynamicColorRow` and `LanguageRow` do not have this option.
+
 The snippets use fixed English text to stay short. In an app, use `stringResource`.
 
 `LanguageRow(title, summary = { language, setForApp -> ... })` opens the Android language setting of the app. The app must list its locales with `generateLocaleConfig` or `android:localeConfig`.
@@ -163,7 +165,7 @@ fun ExampleLicenses(openIcon: Painter, backIcon: Painter, onOpen: (LicenseGroup)
     LicensesScreen(
         title = "Licenses",
         groups = listOf(
-            LicenseGroup("GNU General Public License 3.0", listOf(LicenseEntry("kit", "0.1.0"))),
+            LicenseGroup("GNU General Public License 3.0", listOf(LicenseEntry("kit", "0.2.0"))),
             LicenseGroup("SIL Open Font License 1.1", listOf(LicenseEntry("Allo", "Variable font"))),
         ),
         onOpen = { group, _ -> onOpen(group) },
