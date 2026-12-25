@@ -8,7 +8,7 @@ kit is on Maven Central. Add `mavenCentral()` to the repositories if it is missi
 
 ```kotlin-fragment
 dependencies {
-    implementation("io.github.kacigaya:kit-ui:0.1.0")
+    implementation("io.github.kacigaya:kit-ui:0.2.0")
 }
 ```
 
