@@ -24,7 +24,7 @@ python3 -I tools/extract_snippets.py skills/material-3-expressive/references tes
 
 Add `-Pmaterial3=<version>` to compile against another release, for example the newest alpha.
 
-CI does not compile the `kit-compose` snippets, because kit is not on Maven Central yet. After you change them, extract them into an Android app that uses kit and compile it:
+CI does not compile the `kit-compose` snippets. After you change them, extract them into an Android app that uses kit and compile it:
 
 ```sh
 python3 -I tools/extract_snippets.py skills/kit-compose/references <app>/src/main/kotlin/snippets

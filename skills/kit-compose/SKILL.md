@@ -16,7 +16,7 @@ For those components and for design rules, use the `material-3-expressive` skill
 | Item | Value |
 |---|---|
 | Artifacts | `io.github.kacigaya:kit-theme`, `kit-ui` (includes theme), `kit-update` (includes ui, optional) |
-| Version | 0.1.0, not on Maven Central yet. Until its release, use the Git submodule: [setup](references/setup.md#install) |
+| Version | 0.1.0 on Maven Central: [setup](references/setup.md#install) |
 | Packages | `app.kit.theme`, `app.kit.ui`, `app.kit.update` |
 | Needs | `minSdk` 26, `compileSdk` 37.2, Compose BOM 2026.12.00 (material3 1.5.0) |
 | License | GPL-3.0-or-later |
