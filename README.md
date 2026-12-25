@@ -32,16 +32,18 @@
 <h2 id="install"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/h-install.svg"><img src="assets/readme/light/h-install.svg" alt="Install"></picture></h2>
 
 ```bash
-npx skills add kacigaya/material-3-skill      # this project
-npx skills add kacigaya/material-3-skill -g   # all projects
+npx skills add kacigaya/material-3-skill --skill material-3-expressive   # Material 3 guidelines and Compose code
+npx skills add kacigaya/material-3-skill --skill kit-compose             # the kit UI library
 ```
 
-The [skills CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later. It installs only `skills/material-3-expressive/`. The skill is plain markdown. It has no dependencies.
+The [skills CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later. Add `-g` to install a skill for all projects. Only the folders in `skills/` are installed. The skills are plain markdown. They have no dependencies.
+
+`kit-compose` teaches agents to build screens with [kit](https://github.com/kacigaya/kit), a Material 3 Expressive UI library for Jetpack Compose. It covers the setup, the brand colors and every component. For other Material 3 components it points to `material-3-expressive` and to [llms.txt](https://kacigaya.github.io/material-3-skill/llms.txt). kit itself is `GPL-3.0-or-later`.
 
 <details>
 <summary><b>Install by hand</b></summary>
 
-Clone the repo and link the skill folder into each agent's skills folder:
+Clone the repo and link the skill folder into each agent's skills folder. For the kit skill, use `kit-compose` in place of `material-3-expressive`:
 
 ```bash
 git clone https://github.com/kacigaya/material-3-skill.git ~/src/material-3-skill
@@ -61,6 +63,7 @@ Ask your agent:
 - "Build a settings screen in Compose with M3 Expressive components."
 - "Review this layout against Material 3."
 - "Which component replaces the navigation drawer, and does it need an opt-in?"
+- "Add kit to this app and build the settings and about screens."
 
 The agent reads `SKILL.md`, then opens only the reference file that the task needs.
 
@@ -100,6 +103,7 @@ skills/material-3-expressive/   installed by the skills CLI
   references/checklists/        design review checklist
   references/platforms.md       Views, Flutter, Web
   references/sources.md         official links
+skills/kit-compose/             kit library: setup, components, update check
 tools/                          snippet extractor, token generators, what's new page and llms.txt
 tests/                          unittest checks; compose/ compiles the Kotlin snippets
 ```

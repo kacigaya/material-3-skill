@@ -4,7 +4,7 @@
 
 You need Python 3 for the tests and tools. There are no Python dependencies to install. To compile the Kotlin snippets you also need JDK 21 and an Android SDK with platform 36.
 
-The skill is in `skills/material-3-expressive/`. Only this folder is installed by the skills CLI. Tests, tools, and CI stay outside it.
+The skills are in `skills/material-3-expressive/` and `skills/kit-compose/`. Only these folders are installed by the skills CLI. Tests, tools, and CI stay outside it.
 
 ## Run the tests
 
@@ -23,6 +23,14 @@ python3 -I tools/extract_snippets.py skills/material-3-expressive/references tes
 ```
 
 Add `-Pmaterial3=<version>` to compile against another release, for example the newest alpha.
+
+CI does not compile the `kit-compose` snippets, because kit is not on Maven Central yet. After you change them, extract them into an Android app that uses kit and compile it:
+
+```sh
+python3 -I tools/extract_snippets.py skills/kit-compose/references <app>/src/main/kotlin/snippets
+```
+
+The app also needs `androidx.navigation3:navigation3-ui` and `androidx.compose.material:material-icons-core`.
 
 ## Preview the what's new page
 
@@ -44,7 +52,7 @@ python3 -I tools/whats_new.py page --out-dir site
 ## Rules
 
 - Tools and tests use the Python standard library only. Run them with `python3 -I`.
-- Every value comes from m3.material.io, developer.android.com, or the material3 sources on Google Maven. If sources disagree, give both: "(page says X)".
+- Every value comes from m3.material.io, developer.android.com, or the material3 sources on Google Maven. In `kit-compose`, every value comes from the [kit](https://github.com/kacigaya/kit) repository. If sources disagree, give both: "(page says X)".
 - Each H2 section in `references/` ends with `Sources:` and official URLs only.
 - A compilable Kotlin block has `<!-- snippet: unique-name -->` on the line before its fence. Imports outside the extractor's wildcard list go inside the block. Code that does not compile uses a `kotlin-fragment` fence.
 - No comments inside code blocks.
