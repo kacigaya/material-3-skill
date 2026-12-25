@@ -4,7 +4,7 @@ Contents: Install · Brand colors · Theme · Night mode · Typography · Tokens
 
 ## Install
 
-kit 0.1.0 is not on Maven Central yet. Look at https://repo1.maven.org/maven2/io/github/kacigaya/kit-ui/ first. If the page exists, use the dependency block below and skip the submodule.
+kit is on Maven Central. Add `mavenCentral()` to the repositories if it is missing, then add the dependency:
 
 ```kotlin-fragment
 dependencies {
@@ -12,7 +12,7 @@ dependencies {
 }
 ```
 
-If the page does not exist, add the same dependency and build kit from a submodule:
+Use a Git submodule only if the user wants to change kit together with the app. Keep the same dependency:
 
 ```sh
 git submodule add https://github.com/kacigaya/kit.git kit
