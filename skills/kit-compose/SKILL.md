@@ -45,7 +45,7 @@ The API can change before 1.0.0. If the project has a `kit/` checkout, trust its
 
 ## Workflow
 
-1. Find how the project gets kit: `grep -rn "app.kit\|kacigaya:kit" --include=*.kts --include=*.toml .`. If it does not, follow [setup](references/setup.md#install).
+1. Find how the project gets kit: `grep -rnE "app\.kit|io\.github\.kacigaya" --include="*.kts" --include="*.gradle" --include="*.toml" .`. If it does not, follow [setup](references/setup.md#install).
 2. Read the app's existing `KitTheme` call and one screen. Follow their patterns.
 3. Build the screen from the snippets in [components](references/components.md).
 4. Compile the app. Then check light, dark, dynamic color, and 200% font scale.
