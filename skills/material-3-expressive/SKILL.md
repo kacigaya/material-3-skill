@@ -1,6 +1,6 @@
 ---
 name: material-3-expressive
-description: Design and build Material 3 and Material 3 Expressive (M3E) UIs from m3.material.io and the Compose material3 1.5.0 API: color, type, shape, motion springs, adaptive layout, desktop, Wear OS and XR, every component with specs and tokens, accessibility, and compile-checked Compose code. Use for Material 3, M3, MD3, Material You, M3 Expressive, MaterialExpressiveTheme, MotionScheme, MaterialShapes, dynamic color, any Material component (button group, split button, FAB menu, toolbar, flexible app bar, navigation rail, loading indicator, segmented list, ...), and design or code reviews against Material.
+description: Design and build Material 3 and Material 3 Expressive (M3E) UIs from m3.material.io and the Compose material3 1.5.0 API. Covers color, type, shape, motion springs, adaptive layout, desktop, Wear OS and XR, every component with specs and tokens, accessibility, and compile-checked Compose code. Use for Material 3, M3, MD3, Material You, M3 Expressive, MaterialExpressiveTheme, MotionScheme, MaterialShapes, dynamic color, any Material component (button group, split button, FAB menu, toolbar, flexible app bar, navigation rail, loading indicator, segmented list, ...), and design or code reviews against Material.
 metadata:
   author: Gaya KACI
 ---
