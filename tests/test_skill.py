@@ -31,7 +31,7 @@ class SkillTest(unittest.TestCase):
                 head = (skill / "SKILL.md").read_text(encoding="utf-8").split("---")[1]
                 self.assertRegex(head, rf"(?m)^name: {name}$")
                 self.assertRegex(head, r"(?m)^description: \S.{40,}$")
-                self.assertNotRegex(head, r"(?m)^description: [^\"'\n]*: ", "a colon and space in an unquoted value is invalid YAML")
+                self.assertNotRegex(head, r"(?m)^description: (?![\"']).*:(?: |$)", "a colon and space in an unquoted value is invalid YAML")
                 self.assertRegex(head, r"(?m)^  author: Gaya KACI$")
 
     def test_relative_links_and_anchors_resolve(self):
