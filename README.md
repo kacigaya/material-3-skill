@@ -91,22 +91,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and for updating to a new m
 <details>
 <summary><b>Project structure and CI</b></summary>
 
-```text
-skills/material-3-expressive/   installed by the skills CLI
-  SKILL.md                      rules, current facts, and the routing table
-  references/foundations/       expressive, accessibility, interaction, content, tokens
-  references/styles/            color, typography, shape, motion, elevation, icons and spacing
-  references/layout/            adaptive layout and form factors
-  references/components/        index and specs for every component
-  references/tokens/            generated token tables (do not edit)
-  references/compose/           theme, components, motion and shapes, adaptive, API status, migration
-  references/checklists/        design review checklist
-  references/platforms.md       Views, Flutter, Web
-  references/sources.md         official links
-skills/kit-compose/             kit library: setup, components, update check
-tools/                          snippet extractor, token generators, what's new page and llms.txt
-tests/                          unittest checks; compose/ compiles the Kotlin snippets
-```
+- `skills/material-3-expressive/` contains `SKILL.md`, the design references, Compose guidance and review checklists. Never edit generated tables in `references/tokens/` by hand.
+- `skills/kit-compose/` covers kit setup, components and updates.
+- `tools/` extracts snippets and generates tokens, the website and `llms.txt`.
+- `tests/` includes the Compose snippet compilation checks.
 
 - CI: [ci.yml](.github/workflows/ci.yml) runs the tests, then compiles the snippets against the pinned material3 and the newest one. It runs on each push, each pull request, and every Thursday. A failure on the newest material3 adds a warning and keeps the run green.
 - Website: [pages.yml](.github/workflows/pages.yml) runs after each CI run on `main`. It builds the what's new page and `llms.txt` with `python3 -I tools/whats_new.py page --out-dir site` and deploys them to GitHub Pages.
