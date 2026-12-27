@@ -86,6 +86,16 @@ Sources: https://developer.android.com/jetpack/androidx/releases/compose-materia
 - Typography `letterSpacing` changes: [setup-theme.md](setup-theme.md#typography). Switch thumb can be dragged.
 - `ComposeMaterial3RippleFlags.isBorderRendererFocusRingEnabled`: the API note says disabled by default, the bug-fix note says BorderRenderer focus rings are on by default (set `false` to disable). Check before relying on it.
 
+1.6.0-alpha03 (December 16, 2026):
+- `Typography()` and `Typography` constructor calls that pass only baseline styles now use the Material emphasized type scale for the `*Emphasized` styles, instead of copying the corresponding baseline style. This affects the default `MaterialTheme` typography and components that use emphasized styles, such as the scroll field in `TimePicker`. To customize `*Emphasized` styles, pass them explicitly; to apply a custom font family to all baseline and emphasized styles, use `Typography(fontFamily = ...)`.
+- Promoted `Modifier.carouselParallaxScrollEffect` and `CarouselParallaxScrollEffectLayoutInfoProvider` to stable.
+- Added a `flingBehavior` parameter to `ScrollField` and `ScrollFieldDefaults.flingBehavior` to allow customizing fling and snapping behavior.
+- Add an `OvershootScrollFieldSample` to `ScrollField` and provide an override for developer specification of a `selectionAnimationSpec`. `ScrollFieldDefaults.Item` now accepts modifier as an optional parameter; positional callers should switch to named arguments.
+- Revised `CarouselParallaxScrollEffect` API by removing `CarouselParallaxScrollEffectItemInfo`, `calculateItemInfo`, and `orientation`, and renaming `CarouselParallaxScrollEffectState` to `CarouselParallaxScrollEffectLayoutInfoProvider` to provide viewport size and item offsets.
+- Fixed `WideNavigationRailItem` label text style staying stale when collapsing from expanded state or updating theme typography.
+- Fixed `TimeInput` moving focus to Minute when tapping or moving the cursor in a two-digit hour.
+- Fixed `RangeSlider` thumbs being focused twice by `TalkBack`, where the second focus (Range start or Range end) could not be adjusted.
+
 Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3
 
 ## Release-note errors
