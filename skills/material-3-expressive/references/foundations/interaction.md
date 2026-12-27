@@ -49,10 +49,10 @@ Sources: https://m3.material.io/foundations/interaction/states/state-layers · h
 
 | State | Applies to | Doesn't apply to |
 |---|---|---|
-| Disabled | Buttons, cards, checkboxes, chips, list items, radio buttons, switches, text fields | App bars, badges, dialogs, FABs, menus, navigation bar/drawer/rail, sheets, tabs, tooltips |
-| Hover | Buttons, cards, checkbox, chips, date/time pickers, list items, slider, switch, text fields | App bars, badges, dialogs, menus, navigation bar/drawer/rail, sheets, tabs |
-| Focus | All interactive elements: buttons, cards, chips, pickers, list items, selection controls, text fields | Containers: app bars, badges, banners, dialogs, navigation bar/drawer/rail, sheets |
-| Pressed | Buttons, cards, checkbox, chips, list items, text fields | App bars, badges, bottom navigation, dialogs, menus, sheets, tabs |
+| Disabled | Buttons (including icon and segmented), cards, checkboxes, chips, list items, radio buttons, switches, text fields | App bars, badges, dialogs, FABs, menus, navigation bar/drawer/rail, sheets, tabs, tooltips |
+| Hover | Buttons (including icon and segmented), FABs, cards, checkbox, chips, date/time pickers, list items, slider, switch, text fields | App bars, badges, dialogs, menus, navigation bar/drawer/rail, sheets, tabs |
+| Focus | All interactive elements: buttons (including icon and segmented), FABs, cards, chips, pickers, list items, selection controls, text fields | Containers: app bars, badges, banners, dialogs, navigation bar/drawer/rail, sheets |
+| Pressed | Buttons (including icon and segmented), FABs, cards, checkbox, chips, list items, text fields | App bars, badges, bottom navigation, dialogs, menus, sheets, tabs |
 | Dragged | Cards, chips, list items, sliders | App bars, badges, buttons, dialogs, menus, navigation |
 
 - For containers in the right column, the actionable items inside them take the state, not the container.

@@ -58,3 +58,28 @@ jobs:
       - name: Warn when newest material3 breaks snippets
         if: failure() && matrix.material3 == 'newest'
         run: echo "::warning::Skill snippets do not compile on material3 ${MATERIAL3_NEWEST:-newest}"
+
+  update-skill:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: [test, compose]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Write the newest versions and release notes into the skill
+        run: python3 -I tools/whats_new.py update-skill
+      - name: Run tests
+        run: python3 -m unittest discover -s tests
+      - name: Commit and push changes
+        run: |
+          git diff --quiet -- skills && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(skill): update material3 versions and release notes" -- skills
+          git push

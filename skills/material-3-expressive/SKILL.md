@@ -15,7 +15,7 @@ Before you rely on a version, read https://kacigaya.github.io/material-3-skill/l
 
 | Item | Value |
 |---|---|
-| Compose Material 3 | `material3` **1.5.0** stable (BOM `2026.12.00`); M3E stable except a short opt-in list. Newest alpha: 1.6.0-alpha02 |
+| Compose Material 3 | `material3` **1.5.0** stable (BOM `2026.12.00`); M3E stable except a short opt-in list. Newest: 1.6.0-alpha03 |
 | Compose adaptive | `material3-adaptive*` **1.3.0**; `material3-adaptive-navigation-suite` 1.5.0 |
 | Android Views | MDC-Android 1.14.0 is the final, maintenance-mode Views release. Use Compose |
 | Flutter, Web | M3 only, no M3E. Material Web is in maintenance mode |

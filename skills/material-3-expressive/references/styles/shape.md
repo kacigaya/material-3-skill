@@ -36,14 +36,14 @@ Defaults from Compose 1.5.0 component tokens (`../tokens/component-tokens-*.md`)
 | None | top app bars, bottom app bar, docked toolbar, navigation bar, navigation rail, tabs, full-screen search view, list item container (non-expressive) |
 | Extra small (4) | menu, outlined text field (baseline), plain tooltip, snackbar, segmented menu items, expressive list item container |
 | Extra small top | filled text field (baseline) |
-| Small (8) | chips, time-picker period selector |
-| Medium (12) | cards (filled, elevated, outlined), M3E text fields (page says 16dp), small FAB, rich tooltip, square XS/S buttons |
+| Small (8) | baseline chips, time-picker period selector |
+| Medium (12) | cards (filled, elevated, outlined), M3E text fields (page says 16dp), unselected M3E filter and input chips, small FAB, rich tooltip, square XS/S buttons |
 | Large (16) | FAB, small extended FAB, expanded list, square M button |
 | Large increased (20) | medium FAB and medium extended FAB |
 | Large end | modal navigation drawer |
 | Extra large (28) | dialogs, date and time pickers, large FAB, large extended FAB, docked search view, square L/XL buttons |
 | Extra large top | bottom sheet |
-| Full | buttons (round default), icon buttons, split buttons, floating toolbar, search bar, badges, sliders, switches, nav indicators, loading indicator |
+| Full | selected M3E filter and input chips, buttons (round default), icon buttons, split buttons, floating toolbar, search bar, badges, sliders, switches, nav indicators, loading indicator |
 
 - Buttons and icon buttons have round (Full) and square shapes per size. Pressed buttons morph to a smaller corner (XS/S: Small, M: Medium, L/XL: Large). See `../components/`.
 

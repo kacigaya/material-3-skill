@@ -42,6 +42,20 @@ python3 -I tools/whats_new.py page --out-dir site
 
 `ci.yml` runs on every push, every pull request, and every Thursday. When a CI run on `main` finishes, `pages.yml` rebuilds this page with that run's results and publishes it to GitHub Pages. If snippets fail on the newest material3, CI stays green but marks that job failed and adds a warning.
 
+## Automatic skill updates
+
+On Thursdays and on manual runs, the `update-skill` job in `ci.yml` commits these changes to the branch it runs on:
+
+- `SKILL.md`: the newest material3 version.
+- `references/compose/adaptive.md`: the newest adaptive version.
+- `references/compose/api-status.md`: the notes of each release newer than the pinned one, copied from the official release notes.
+
+It does not update guideline text from m3.material.io, tokens, or the pinned version. Do those by hand. To run the update locally:
+
+```sh
+python3 -I tools/whats_new.py update-skill
+```
+
 ## Update for a new material3 release
 
 1. Regenerate the token tables: `tools/regenerate_tokens.sh <version>`. Do not edit `references/tokens/` by hand.

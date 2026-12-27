@@ -168,6 +168,52 @@ def collect(root, today, days, ci):
     return data
 
 
+def replace_once(pattern, repl, text):
+    text, n = re.subn(pattern, repl, text, count=1, flags=re.M | re.S)
+    if n != 1:
+        raise SystemExit(f"pattern not found: {pattern}")
+    return text
+
+
+def update_newest(skill_md, newest):
+    return replace_once(r"(Newest: )\d[\w.-]*", rf"\g<1>{newest}", skill_md)
+
+
+def update_adaptive(adaptive_md, newest):
+    text, n = re.subn(r"(`androidx\.compose\.material3\.adaptive:[^|]*\|[^|]*\| )\S+", rf"\g<1>{newest}", adaptive_md)
+    if not n:
+        raise SystemExit("no material3.adaptive rows found")
+    return text
+
+
+def add_release_notes(status_md, entries, pinned):
+    blocks = []
+    for version, date, body in reversed(entries):
+        if version_key(version) <= version_key(pinned) or f"\n{version} (" in status_md:
+            continue
+        items = [re.sub(r"\s*\(I[0-9a-f]{4,}[^)]*\)", "", i) for _, items in split_sections(to_markdown(body)) for i in items]
+        if items:
+            blocks.append(f"{version} ({date}):\n" + "\n".join(f"- {i}" for i in items) + "\n\n")
+    if not blocks:
+        return status_md
+    return replace_once(r"(^## [^\n]*-alpha changes\n.*?)(?=^Sources:)", lambda m: m.group(1) + "".join(blocks), status_md)
+
+
+def update_skill(root):
+    refs = root / "skills" / "material-3-expressive"
+    newest = {name: maven_versions(get(f"{MAVEN}/{path}/maven-metadata.xml"))[1] for name, path in ARTIFACTS.items()}
+    entries = release_entries(get(RELEASE_NOTES))
+    if not entries or not all(newest.values()):
+        raise SystemExit("release notes or Maven versions could not be parsed")
+    for path, change in (
+        ("SKILL.md", lambda t: update_newest(t, newest["material3"])),
+        ("references/compose/adaptive.md", lambda t: update_adaptive(t, newest["material3-adaptive"])),
+        ("references/compose/api-status.md", lambda t: add_release_notes(t, entries, pinned_material3(root))),
+    ):
+        md = refs / path
+        md.write_text(change(md.read_text()))
+
+
 def behind(data):
     m3 = next(v for v in data["versions"] if v["name"] == "material3")
     return bool(data["pinned"] and m3["stable"] and version_key(m3["stable"]) > version_key(data["pinned"]))
@@ -361,6 +407,7 @@ def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("latest-material3")
+    sub.add_parser("update-skill", help="write the newest versions and release notes into the skill")
     page = sub.add_parser("page", help="write index.html and llms.txt")
     page.add_argument("--out-dir", required=True)
     page.add_argument("--days", type=int, default=30)
@@ -370,6 +417,9 @@ def main():
         print(maven_versions(get(f"{MAVEN}/{ARTIFACTS['material3']}/maven-metadata.xml"))[1])
         return
     root = pathlib.Path(__file__).resolve().parent.parent
+    if a.cmd == "update-skill":
+        update_skill(root)
+        return
     ci = json.loads(pathlib.Path(a.ci).read_text() or "{}") if a.ci else None
     data = collect(root, datetime.date.today(), a.days, ci)
     out = pathlib.Path(a.out_dir)

@@ -546,7 +546,7 @@ Sources: https://m3.material.io/components/time-pickers/overview · https://m3.m
 Status: M3E new · Compose: `ScrollField` (+ `rememberScrollFieldState`, `ScrollFieldDefaults`; stable; also used by `TimeScroll`) · Tokens: none in the Compose token tables
 
 **Use / avoid**
-- Use to choose a number or unit value from a short list: distance, weight, temperature, camera settings. Lists can be finite or loop.
+- Use to choose a number or unit value from a short list: distance, weight, temperature, camera settings. Lists can be finite or loop (Compose 1.5.0 `ScrollField` always loops).
 - For time, use a time picker. For precise or long values (5+ consecutive digits), use a text field.
 
 **Variants & configurations**
