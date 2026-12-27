@@ -125,7 +125,7 @@ Status: M3 baseline; the snackbar pages list no M3E change · Compose: `Snackbar
 **Accessibility**
 - Announce with a polite live region. Don't move or trap focus.
 - Actionable snackbars must not auto-dismiss.
-- Keyboard: Tab moves between interactive elements; Esc dismisses when focused.
+- Keyboard: Tab moves between interactive elements; Esc dismisses when focused. Web: add a documented shortcut that moves focus to a snackbar with actions (for example Alt+G).
 - After dismissal, return focus to the trigger or the next logical element. At app launch, announce after the page title.
 
 Sources: https://m3.material.io/components/snackbar/specs · https://m3.material.io/components/snackbar/guidelines · https://m3.material.io/components/snackbar/accessibility · https://developer.android.com/develop/ui/compose/components/snackbar

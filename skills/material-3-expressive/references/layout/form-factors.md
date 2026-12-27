@@ -118,7 +118,7 @@ Orbiters (rail and bar components outside a panel):
 | Navigation bar | Orbiter at the bottom, in the immediate field of view. Offset for global actions, inset for local. Overlap at most half its height. Never at the top of a panel. |
 | Navigation rail | Global context only; never between panels. Variants: contained FAB rail (subtle) and spatialized FAB rail (emphasis; FAB 20dp from the rail, within panel height). Overlap at most half its width. For more than two panels, consider a navigation bar orbiter. |
 | Toolbar | Usually local context. Like a floating toolbar, horizontal or vertical. Over five items: expand/collapse within the panel bounds, or split. No vertical toolbar between panels. |
-| Dialog | Basic dialogs only; no full-screen dialogs. Center in the field of view (or in the app if it can't follow the head). Use a scrim. |
+| Dialog | Basic dialogs only; no full-screen dialogs. Center in the field of view with lazy follow (or in the app if it can't follow the head). Use a scrim. |
 
 Depth, color and elevation:
 - A spatial dialog rises to the highest resting level on the Z-axis, then returns; it scales and fades in and out. The scrim stays at content level and only fades.
@@ -134,6 +134,7 @@ Input and comfort:
 - Inputs: gaze (hover state), hand ray with pinch, direct touch/grab/push, voice, keyboard and mouse, 6DoF controllers. Every action must work with one hand, voice or eyes; no two-handed gestures; no large repetitive arm movements.
 - Show hover, focus and selected states with spatial elevation or highlight, plus audio and haptic feedback (let people turn controller vibration off).
 - Avoid continuous motion: use teleport or instant jumps, keep the horizon stable, use tunnel vision or vignetting while moving. Use standard easing and long-duration motion tokens.
+- Work with system accessibility features: TalkBack, voice to text, live captions, dwell control, magnification, color inversion and correction.
 - Support seated, standing and reclined use. Let people recenter and pull UI closer. Keep the system navigation menu (back, launcher, recents) one simple gesture away.
 
 Sources: https://m3.material.io/foundations/xr/design/overview, https://m3.material.io/foundations/xr/design/layout, https://m3.material.io/foundations/xr/design/interaction, https://m3.material.io/foundations/xr/design/accessibility, https://m3.material.io/foundations/xr/components/overview, https://m3.material.io/foundations/xr/components/app-bars, https://m3.material.io/foundations/xr/components/dialogs, https://m3.material.io/foundations/xr/components/nav-bar, https://m3.material.io/foundations/xr/components/nav-rail, https://m3.material.io/foundations/xr/components/toolbars, https://m3.material.io/foundations/layout/scaffold/panes

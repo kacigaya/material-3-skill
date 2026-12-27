@@ -87,6 +87,7 @@ Toggle buttons have no text style.
 | Text | no fill / primary | -- | -- |
 
 - Icon and label share one color.
+- Don't use a neutral text button; it is no longer recommended. Use `primary`.
 - Disabled: container `onSurface` at 10%, icon and label `onSurfaceVariant` at 38% (FilledButton tokens).
 - Other roles (for example tertiary / onTertiary) are allowed if container and content keep 3:1 contrast. Filled buttons can use tertiary colors.
 - Token note: `TextButton` LabelColor reads `onSurfaceVariant`, but the spec page and Compose `textButtonColors()` use `primary`. `ElevatedButton` UnselectedIconColor reads `onPrimary`; the spec page says `primary`. Follow the page.
@@ -141,6 +142,8 @@ Status: M3E updated (May 2025: sizes XS-XL, narrow/wide widths, square shape, sh
 | Width | Narrow, wide | -- | Available |
 
 Emphasis order: filled > tonal > outlined > standard.
+
+Token note: the specs page deprecates the filled, tonal and outlined icon button token sets in favor of the new sets. Compose 1.5.0 still reads its default colors from them, so the token tables keep them.
 
 **Anatomy:** 1 icon · 2 container.
 

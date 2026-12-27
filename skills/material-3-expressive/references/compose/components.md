@@ -2,7 +2,7 @@
 
 One minimal, compiling snippet per component in its M3 Expressive form, with the opt-ins it needs. Load it when you write or fix Compose UI code for a component. Specs and design rules live in `../components/`; token values in `../tokens/`.
 
-Contents: Scaffold · Buttons · Toggle buttons · Icon buttons · Button groups · Split button · FAB and extended FAB · FAB menu · Floating toolbar · Top app bars · FlexibleBottomAppBar · ShortNavigationBar · WideNavigationRail · Tabs · Search · Cards · Carousel · Dialogs · Bottom sheets · Lists · Menus · Snackbar · Tooltips · Loading indicator · Progress indicators · Chips · Checkbox, radio, switch · Sliders · Text fields · Date and time pickers
+Contents: Scaffold · Buttons · Toggle buttons · Icon buttons · Button groups · Split button · FAB and extended FAB · FAB menu · Floating toolbar · Top app bars · FlexibleBottomAppBar · ShortNavigationBar · WideNavigationRail · Tabs · Search · Cards · Carousel · Dialogs · Bottom sheets · Lists · Menus · Snackbar · Tooltips · Loading indicator · Progress indicators · Chips · Checkbox, radio, switch · Sliders · Text fields · Date and time pickers · Scroll fields
 
 Rules for every snippet:
 - No opt-in unless the snippet shows one. Opt-in and deprecation lists: [api-status.md](api-status.md).
@@ -922,3 +922,23 @@ fun ScrollTimeDialog(onTime: (Int, Int) -> Unit, onDismiss: () -> Unit) {
 Standard dialog: `TimePickerDialog(onDismissRequest, confirmButton, title = { Text("Select time") }) { TimePicker(state) }`. Ranges: `DateRangePicker(rememberDateRangePickerState())`.
 
 Sources: https://developer.android.com/develop/ui/compose/components/datepickers · https://developer.android.com/develop/ui/compose/components/time-pickers · https://m3.material.io/components/time-pickers/overview · https://m3.material.io/components/date-pickers/overview
+
+## Scroll fields
+
+Stable in 1.5.0. `ScrollField` shows the indexes `0` until `itemCount`, always loops, and has no text input. Offer a text field or a keyboard toggle next to it. Put the range in `contentDescription`, because the wheel has no visible end.
+
+<!-- snippet: compose-c-scroll-field -->
+```kotlin
+@Composable
+fun WeightField(state: ScrollFieldState = rememberScrollFieldState(itemCount = 200, index = 70)) {
+    ScrollField(
+        state = state,
+        contentDescription = "Weight in kilograms, from 0 to 199",
+        modifier = Modifier.size(width = 144.dp, height = ScrollFieldDefaults.ScrollFieldHeight),
+    )
+}
+```
+
+Read `state.selectedOption`; change it with `state.animateScrollToOption(index)`. For other values or units, pass `field` and a matching `fieldAccessibilityDescription`. For time, use `TimeScroll` ([Date and time pickers](#date-and-time-pickers)).
+
+Sources: https://m3.material.io/components/scroll-fields/overview · https://m3.material.io/components/scroll-fields/specs · https://m3.material.io/components/scroll-fields/accessibility

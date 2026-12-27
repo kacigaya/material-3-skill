@@ -67,6 +67,7 @@ Component swaps by breakpoint:
 | Supplemental selection / action | Bottom sheet | Menu | Menu |
 
 - Swap only functionally equivalent components, and only for a functional or ergonomic reason. Don't swap a button for a chip or a menu. Be careful with list items and cards.
+- Extra-large: collapse the expanded rail when content needs the space or on pages deeper in the hierarchy.
 - Hide the navigation rail on secondary destinations only if a back button still reaches the primary destination (medium and larger).
 - For sorting, filtering or secondary navigation at expanded and larger, use tabs or other components inside the pane.
 

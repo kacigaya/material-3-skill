@@ -18,15 +18,17 @@ Contents: What it is · Platform status · Usability basis · Expressive tactics
 
 | Addition | What it adds | Detail file |
 |---|---|---|
-| Expressive components | 14 new or updated components: more sizes, shapes, configuration, emphasized text (get-started page says 15) | `../components/` |
+| Expressive components | 20+ new or updated components: more sizes, shapes, configuration, emphasized text (get-started page says 15) | `../components/` |
 | Motion physics | Spring-based motion scheme, Expressive or Standard, customizable | `../styles/motion.md` |
 | Emphasized typography | Emphasized styles in the type scale, for editorial moments and key actions | `../styles/typography.md` |
 | Shape library | 35 shapes with built-in shape morph, for image crops, avatars, loading indicators, progress | `../styles/shape.md` |
 | Vibrant color | Wider color range to sharpen hierarchy and clarify key actions | `../styles/color.md` |
 
-The 14 components in the launch post: app bars, button groups (new), common buttons, extended FAB, FAB menu (new), FABs, icon buttons, loading indicator (new), navigation bar, navigation rail, progress indicators, sliders, split button (new), toolbars (new). Later Expressive updates: lists and menus, search and search app bar (I/O 2026), time pickers and scroll fields (Nov 2026).
+- New: button groups, FAB menu, loading indicator, scroll fields, split buttons, toolbars.
+- Updated: app bars, chips, common buttons, extended FABs, FABs, icon buttons, lists, menus, navigation bar, navigation rail, progress indicators, search, sliders, text fields, time pickers.
+- 14 of these shipped at launch. Added later: lists, menus, search, text fields, chips, time pickers, scroll fields.
 
-Sources: https://m3.material.io/blog/building-with-m3-expressive · https://m3.material.io/get-started · https://m3.material.io/
+Sources: https://m3.material.io/blog/building-with-m3-expressive · https://m3.material.io/blog/2026-wrapped · https://m3.material.io/get-started · https://m3.material.io/
 
 ## Platform status
 

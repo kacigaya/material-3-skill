@@ -8,7 +8,7 @@ Contents: m3.material.io · Jetpack Compose · Tools and libraries · How this s
 
 | Area | Start here |
 |---|---|
-| Home, what's new | https://m3.material.io/ · https://m3.material.io/get-started · https://m3.material.io/blog |
+| Home, what's new | https://m3.material.io/ · https://m3.material.io/get-started · https://m3.material.io/blog · https://m3.material.io/blog/2026-wrapped |
 | M3 Expressive | https://m3.material.io/blog/building-with-m3-expressive · https://m3.material.io/foundations/usability/applying-m-3-expressive · https://m3.material.io/blog/m3-expressive-motion-theming |
 | Foundations | https://m3.material.io/foundations · https://m3.material.io/foundations/overview/principles · https://m3.material.io/foundations/designing/overview · https://m3.material.io/foundations/interaction/states/overview · https://m3.material.io/foundations/design-tokens/overview · https://m3.material.io/foundations/content-design/overview |
 | Layout | https://m3.material.io/foundations/layout/layout-overview/overview · https://m3.material.io/foundations/layout/breakpoints/overview · https://m3.material.io/foundations/layout/scaffold/overview · https://m3.material.io/foundations/layout/canonical-examples/overview |
@@ -43,7 +43,7 @@ Contents: m3.material.io · Jetpack Compose · Tools and libraries · How this s
 
 ## How this skill was verified
 
-- m3.material.io: every page in the site's sitemap plus pages found by following links (about 290 pages), rendered and read on 2026-12-10. Text field pages re-read on 2026-12-22.
+- m3.material.io: every page in the site's sitemap plus pages found by following links (about 290 pages), rendered and read on 2026-12-10. Text field pages re-read on 2026-12-22. Pages the site changed later (search, breakpoints, grids and spacing) re-read on 2026-12-27.
 - developer.android.com: Compose Material 3, adaptive and release-note pages (about 80 pages), same date.
 - Compose APIs, opt-ins, deprecations and all token values: `material3-android-1.5.0-sources.jar`, adaptive 1.3.0 and navigation-suite 1.5.0 sources from Google Maven.
 - Every `<!-- snippet -->` Kotlin block compiles against material3 1.5.0 with no deprecation warnings (`tests/compose/` in https://github.com/kacigaya/material-3-skill).
