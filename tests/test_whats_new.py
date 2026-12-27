@@ -97,6 +97,24 @@ class WhatsNewTest(unittest.TestCase):
         self.assertIn("pinned material3 `1.5.0`: **success**", lines)
         self.assertEqual(w.ci_lines({}, "1.5.0", None), ["No completed CI run on `main` yet."])
 
+    def test_update_newest_versions(self):
+        self.assertEqual(w.update_newest("| 1.5.0 stable. Newest: 1.6.0-alpha03 |", "1.6.0-beta01"), "| 1.5.0 stable. Newest: 1.6.0-beta01 |")
+        row = "| `androidx.compose.material3.adaptive:adaptive` (posture) | 1.3.0 | 1.4.0-alpha03 |"
+        self.assertEqual(w.update_adaptive(row, "1.4.0-alpha04"), row.replace("alpha03", "alpha04"))
+        for update in (w.update_newest, w.update_adaptive):
+            with self.assertRaises(SystemExit):
+                update("no version", "1.6.0")
+
+    def test_add_release_notes_once_and_only_after_pinned(self):
+        def body(text):
+            return f"<h4>API Changes</h4><ul><li>{text} (<a>I2fc70</a>, <a>b/1</a>)</li></ul>"
+        entries = [("1.6.0-alpha03", "December 16, 2026", body(r"Added \\1")), ("1.6.0-alpha02", "December 02, 2026", body("Known")),
+                   ("1.5.0", "Nov 18 2026", body("Old"))]
+        md = "## A\n\nSources: a\n\n## 1.6.0-alpha changes\n\n1.6.0-alpha02 (2026-12-02):\n- Known\n\nSources: b\n"
+        out = w.add_release_notes(md, entries, "1.5.0")
+        self.assertEqual(out, md.replace("Sources: b", "1.6.0-alpha03 (December 16, 2026):\n- Added \\\\1\n\nSources: b"))
+        self.assertEqual(w.add_release_notes(out, entries, "1.5.0"), out)
+
     def test_pinned_version_is_read_from_gradle(self):
         self.assertRegex(w.pinned_material3(ROOT), r"^\d+\.\d+\.\d+")
 

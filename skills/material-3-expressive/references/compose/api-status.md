@@ -1,6 +1,6 @@
 # Compose API status (material3 1.5.0)
 
-What is stable, opt-in, deprecated or missing in `androidx.compose.material3` 1.5.0, what 1.4.x lacks, what 1.6.0-alpha01/02 change, and which M3E component replaces which old one. Load it when you pick an API, add an `@OptIn`, upgrade, or see a deprecation warning. Checked against the 1.5.0 and 1.4.0 sources and the release notes of 2026-12-02.
+What is stable, opt-in, deprecated or missing in `androidx.compose.material3` 1.5.0, what 1.4.x lacks, what the 1.6.0 alphas change, and which M3E component replaces which old one. Load it when you pick an API, add an `@OptIn`, upgrade, or see a deprecation warning. Checked against the 1.5.0 and 1.4.0 sources and the release notes of 2026-12-02.
 
 Contents: Still opt-in · Stable Expressive APIs · Deprecated in 1.5.0 · What 1.4.x lacks · 1.6.0-alpha changes · Release-note errors · Old to M3E mapping
 

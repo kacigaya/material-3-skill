@@ -31,7 +31,7 @@ Check the resolved version, not the declared one:
 | 1.5.0 or newer stable | Use these files as written. |
 | 1.5.0 alpha / beta / rc | Upgrade to 1.5.0. Names and opt-ins moved between alphas. |
 | 1.4.x | Only `ShortNavigationBar` and `WideNavigationRail` are public. The rest is `internal` or missing: [api-status.md](api-status.md#what-14x-lacks). Ask before you upgrade. |
-| 1.6.0-alpha01/02 | Works. Check [api-status.md](api-status.md#160-alpha-changes). |
+| 1.6.0 alpha | Works. Check [api-status.md](api-status.md#160-alpha-changes). |
 
 Sources: https://developer.android.com/jetpack/androidx/releases/compose-material3 · https://developer.android.com/develop/ui/compose/designsystems/material3 · https://m3.material.io/develop/android/jetpack-compose
 
